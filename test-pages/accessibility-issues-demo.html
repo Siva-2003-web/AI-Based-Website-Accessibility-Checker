@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accessibility Issues Demo Page</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #ffffff;
+      }
+      /* Poor contrast - white text on light gray */
+      .low-contrast {
+        color: #d3d3d3;
+        background: #ffffff;
+        padding: 10px;
+      }
+      /* Very poor contrast */
+      .very-low-contrast {
+        color: #e0e0e0;
+        background: #f0f0f0;
+        padding: 10px;
+      }
+      .header {
+        color: #777777;
+        background: #ffffff;
+        font-size: 16px;
+      }
+      .button-no-label {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+      }
+      /* Hidden but still in tab order - keyboard trap potential */
+      .hidden-trap {
+        position: absolute;
+        left: -9999px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Missing h1, bad heading hierarchy -->
+    <h3>This is an h3 without h1 or h2</h3>
+
+    <!-- Poor contrast text -->
+    <div class="low-contrast">
+      This text has poor contrast ratio and will be hard to read for users with
+      low vision.
+    </div>
+
+    <div class="very-low-contrast">
+      This text has even worse contrast - almost invisible!
+    </div>
+
+    <p class="header">
+      This is normal text with contrast issues (gray on white).
+    </p>
+
+    <!-- Images without alt text -->
+    <h2>Images Section</h2>
+    <img src="banner.jpg" width="300" />
+    <img src="logo.png" />
+    <img src="decorative.svg" width="50" height="50" />
+
+    <!-- Links with no descriptive text -->
+    <h4>Navigation</h4>
+    <a href="page1.html">Click here</a>
+    <a href="page2.html">Read more</a>
+    <a href="page3.html">Link</a>
+
+    <!-- Form without labels -->
+    <h2>Contact Form</h2>
+    <form>
+      <input type="text" placeholder="Name" />
+      <input type="email" placeholder="Email" />
+      <input type="password" />
+      <select>
+        <option>Option 1</option>
+        <option>Option 2</option>
+      </select>
+      <textarea placeholder="Message"></textarea>
+
+      <!-- Button with no text -->
+      <button class="button-no-label"></button>
+    </form>
+
+    <!-- Buttons without accessible names -->
+    <div>
+      <button></button>
+      <button style="background: url(icon.png)"></button>
+    </div>
+
+    <!-- Improper ARIA usage -->
+    <div role="button">This should be a real button</div>
+    <span role="heading">Not a proper heading element</span>
+
+    <!-- Missing landmarks -->
+    <div>
+      <div>Header content without header tag</div>
+      <div>Main content without main tag</div>
+      <div>Footer content without footer tag</div>
+    </div>
+
+    <!-- Inaccessible custom widget -->
+    <div
+      onclick="alert('clicked')"
+      style="cursor: pointer; padding: 10px; background: #eee"
+    >
+      Clickable div without keyboard access or role
+    </div>
+
+    <!-- List structure issues -->
+    <div>
+      <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <!-- Should be a proper ul/ol list -->
+    </div>
+
+    <!-- Table without headers -->
+    <table border="1">
+      <tr>
+        <td>Name</td>
+        <td>Age</td>
+        <td>City</td>
+      </tr>
+      <tr>
+        <td>John</td>
+        <td>30</td>
+        <td>NYC</td>
+      </tr>
+    </table>
+
+    <!-- Empty link -->
+    <a href="#"></a>
+
+    <!-- Poor color contrast in interactive elements -->
+    <button style="background: #f0f0f0; color: #ffffff; padding: 10px">
+      Submit (invisible text)
+    </button>
+
+    <!-- Missing language attribute would be caught if we removed lang from html tag -->
+    <!-- Improper heading order -->
+    <h5>Jumping from h2 to h5</h5>
+
+    <!-- Keyboard trap example -->
+    <div tabindex="0" class="hidden-trap">Hidden focusable element</div>
+
+    <!-- Empty heading -->
+    <h2></h2>
+
+    <!-- Invalid ARIA attributes -->
+    <div aria-label="test" aria-labelledby="nonexistent" role="navigation">
+      <p>Navigation without proper structure</p>
+    </div>
+
+    <!-- Duplicate IDs -->
+    <div id="duplicate">First</div>
+    <div id="duplicate">Second - same ID!</div>
+
+    <!-- Missing alt on input type image -->
+    <input type="image" src="submit.png" />
+
+    <!-- Video without captions -->
+    <video src="video.mp4" controls width="300"></video>
+
+    <!-- Audio without transcript -->
+    <audio src="audio.mp3" controls></audio>
+  </body>
+</html>
